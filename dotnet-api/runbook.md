@@ -22,7 +22,7 @@ Following the guide at: https://learn.microsoft.com/en-us/aspnet/core/host-and-d
     - sudo service nginx start
     - NB: Verify by navigating to the default nginx landing page at: http://localhost, or by checking the nginx status on the command line.
         - systemctl status nginx
-    - NB: anecdotally, 'systemctl' is the modern standard for service management. 'service' is an older, less feature-rich alternative: 'system status nginx' would also work here.
+    - NB: anecdotally, 'systemctl' is the modern standard for service management. 'service' is an older, less feature-rich alternative: 'service status nginx' would also work here.
 
 # Configure nginx
 1. Ensure your nginx configuration is ready to host sites.
@@ -71,6 +71,25 @@ Following the guide at: https://learn.microsoft.com/en-us/aspnet/core/host-and-d
         - sudo journalctl -fu pastebeside.service
         - sudo journalctl -fu pastebeside.service --since "2026-7-29" --until "2026-9-01"
             - NB: -u = systemd unit, i.e. 'service.' -f = follow new logs; I don't actually know what that means, but I can see that omitting it yields more verbose log output.
+
+# Verify everything connects on your network
+1. Allow peer machine to connect via CorsOrigin settings (add the client's IPv4 address).
+    - To find a Windows machine's IPv4:
+        - ipconfig
+    - To find a Linux machine's IPv4:
+        - 'hostname -I' 
+            - NB: 'hostname' gives you the alias for your machine (e.g. ARCHAEOPTERYX). 'hostname -I' gives you all IPv6 and IPv4 addresses for your machine.
+        - 'ip addr'
+            - NB: 'ip addr' is the newer, more powerful alternative to 'ifconfig'. 'ifconfig' would also work.
+        - NB: 'arp -a' lets you manage the kernel's ARP cache (Address Resolution Protocol) - it only shows you [a potentially incomplete cache of] other machines on the network. It would NOT yield the desired result.
+            - The "_gateway" entry in the output is the router.
+2. If necessary, restart the relevant service(s).
+    - sudo systemctl restart <app-name>.service
+    - sudo systemctl restart nginx.service
+        - NB: recall that 'systemctl' is the newer alternative to 'service'; 'sudo service nginx restart' would also work.
+3. If necessary, ensure the firewall is open on whatever port on which nginx is listening (see api-name.conf - by default, port 80).
+    - See https://ubuntu.com/server/docs/how-to/security/firewalls/
+4. Send a request from the client to the host (e.g. http://<host-ipv4>/swagger/index.html).
 
 
 And then: https://learn.microsoft.com/en-us/aspnet/core/signalr/scale?view=aspnetcore-10.0#linux-with-nginx

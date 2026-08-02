@@ -39,7 +39,7 @@ Following the guide at: https://learn.microsoft.com/en-us/aspnet/core/host-and-d
     - NB: 'ln' signifies 'link-name', '-s' is the 'symbolic' flag. The first argument is the file, the second is the link.
     - NB: fun fact, the link appears as a file with an icon next to it: a white arrow on a purple circle (on Ubuntu 24.04).
 
-# Deploy the .NET API
+# Deploy the .NET API (deploy-api.sh)
 1. Publish as a framework-dependent app (meaning you get a smaller, cross-platform executable - but it relies on dotnet runtime the host system has installed).
     - sudo dotnet publish <path-to-csproj-file> --configuration Release -o /srv/www/<app-name>
     - NB: '--configuration' has the alias '-c'.

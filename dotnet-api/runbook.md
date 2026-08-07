@@ -24,7 +24,7 @@ Following the guide at: https://learn.microsoft.com/en-us/aspnet/core/host-and-d
         - systemctl status nginx
     - NB: anecdotally, 'systemctl' is the modern standard for service management. 'service' is an older, less feature-rich alternative: 'service status nginx' would also work here.
 
-# Configure nginx
+# Configure nginx (deploy-nginx-conf.sh)
 1. Ensure your nginx configuration is ready to host sites.
     - NB: as explained in http://stackoverflow.com/questions/17413526/nginx-missing-sites-available-directory, the nginx package itself does not automatically have /etc/nginx/sites-available and /etc/nginx/sites-enabled directories. From within /etc/nginx/, create them yourself:
     - sudo mkdir sites-available sites-enabled

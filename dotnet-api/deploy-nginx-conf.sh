@@ -23,7 +23,7 @@ fi
 #Deploy nginx reverse proxy configuration.
 #NB: this is heredoc syntax with the cat ('concatenate') command. See linuxize.com/post/bash-heredoc.
 cat <<- EOF > /etc/nginx/sites-available/$1.conf
-	map $http_connection $connection_upgrade {
+	map \$http_connection \$connection_upgrade {
 	    "~*Upgrade" \$http_connection;
 	    default keep-alive;
 	}

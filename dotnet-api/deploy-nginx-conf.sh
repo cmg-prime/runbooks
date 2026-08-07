@@ -49,3 +49,5 @@ if [ ! -L "/etc/nginx/sites-enabled/$1.conf" ]; then
     #NB: 'ln -s <one> <two>' = link-name (with 'symbolic' flag). <one> is the file location, <two> is the link location.
     ln -s /etc/nginx/sites-available/$1.conf /etc/nginx/sites-enabled/$1.conf
 fi
+
+systemctl restart nginx.service

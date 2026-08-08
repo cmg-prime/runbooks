@@ -51,9 +51,3 @@ For more information, see wikipedia - each of these terms has a page.
 		-Per the help docs (turnutils_uclient -h), '-y' indicates the automagical 'use client-to-client connections,
 		 '-t' means TCP (as opposed to SCTP), and '-v' means 'verbose.'
 	- NB: 'localhost' is a valid <ip-address>.
-
-Enable as startup daemon
-sudo systemctl enable coturn.service
-OR 
-edit /etc/coturn so that TURNSERVER_ENABLED=1
-Which works? I've tried the systemctl command for now.

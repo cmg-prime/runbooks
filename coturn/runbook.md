@@ -51,3 +51,10 @@ For more information, see wikipedia - each of these terms has a page.
 		-Per the help docs (turnutils_uclient -h), '-y' indicates the automagical 'use client-to-client connections,
 		 '-t' means TCP (as opposed to SCTP), and '-v' means 'verbose.'
 	- NB: 'localhost' is a valid <ip-address>.
+
+# Configure clients to utilize coturn
+1. Make requests to the configured coturn endpoint. 
+	- <modality>:<host-ip>:<port>
+		- <modality> = 'stun' or 'turn'
+		- <host-ip> = the server's public IP ('localhost' also works)
+		- <port> = the listening port (defaults listed above; 3478 without TLS)

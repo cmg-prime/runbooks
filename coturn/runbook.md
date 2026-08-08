@@ -1,5 +1,11 @@
 Using https://github.com/coturn/coturn, and referencing three coturn configuration guides: https://icetester.org/blog/06-setting-up-coturn-server, https://gabrieltanner.org/blog/turn-server, and https://www.metered.ca/blog/coturn.
 
+NB: Some of the nomenclature here is a little opaque. 
+	- TURN = Traversal Around Relays using NAT
+	- STUN = Session Traversal Utilities for NAT
+	- ICE = Interactive Connectivity Establishment
+For more information, see wikipedia - each of these terms has a page.
+
 # Install coturn
 1. sudo apt update
 2. sudo apt install coturn

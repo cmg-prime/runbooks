@@ -33,7 +33,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 7. Optionally, install the Uno.Resizetizer image utility.
 	- ```dotnet package add Uno.Resizetizer --project <path-to-csproj>```
 
-# Working with your project
+# Running your project
 1. Disable hot reload. The troubleshooting on this one is, at time of writing, something of a rabbit hole - for now, it's easiest just to continue working without it.
 	- ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
 	- dotnet add package <package-name> --project <path-to-csproj>
@@ -45,6 +45,16 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 	```
 	- NB: to include only a specific file, just set the Include path to that file.
 	- NB: in Uno, the image source must usually be relative to the app package, e.g. "ms-appx:///Assets/Images/logo.png". Files not relative to the app package may be pointing to an arbitrary path!
-3. Run the project.
+3. Build the project.
+	- ```dotnet build --project <path-to-csproj>```
+4. Run the project.
 	- ```dotnet run --project <path-to-csproj> --framework <framework>```
 		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination of a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.
+
+# Working with Uno Platform (with MVUX)
+1. Understand the basic architecture. See https://platform.uno/docs/articles/external/uno.extensions/doc/Overview/Reactive/overview.html. Some key MVUX takeaways:
+	- A 'model' represents application state. Application state is not edited: it is immutable, re-instantiated every time with new properties whenever the user submits a change. For this reason, Uno leans on ```record``` types, and in particular, records using the '```with``` expression. (See https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/with-expression).
+		- NB: The chief advantages of immutable data objects, apparently, are that they enable easy object equality comparisons, and eliminate the need to raise change notifications.
+	- There's no real 'viewmodel' in MVUX - what MVUX calls a model, an MVVM might call a viewmodel. But the 'eXtended' part of the acronym does entail proxy classes that handle state change metadata (e.g. asynchronous progress and completion states), and these proxy classes are suffixed with 'ViewModel' by convention. The View itself will bind to these proxy ViewModels.
+		- NB: ViewModel classes are auto-generated on compile; Uno's code-generation engine picks up partial classes named 'SomethingModel' and generates 'SomethingViewModel' when you build the project.
+		- NB: inspect generated classes by going to definition (from the context menu or via F12) or using the navigate-to shortcut (CTRL+T). You can find the file manually in Visual Studio (via Dependencies -> Analyzers -> Uno.Extensions.Reactive.Generator -> etc.), but I'm not sure you can do that in VSC.

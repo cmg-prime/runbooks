@@ -2,13 +2,18 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 
 # Prepare the dev environment
 1. Install the Uno Platform extension from the VSCode marketplace.
-2. Install (and run) the uno-check dotnet tool, which performs automated checks to verify the Uno-readiness of your dev environment.
+2. Install Linux-specific prerequisite packages.
+	- ```sudo apt update && sudo apt upgrade```
+	- The docs suggest: ```sudo apt install libgtk-3-dev mesa-utils libgl1-mesa-glx ttf-mscorefonts-installer```. However, libgl1-mesa-glx yields an error ('has no installation candidate'). Per Stackoverflow (https://askubuntu.com/questions/1489226/ubuntu-23-10-missing-packages-libgl1-mesa-and-libgl1-mesa-glx-when-installing-zo and https://askubuntu.com/questions/1517352/issues-installing-libgl1-mesa-glx), which lead back to kubuntuforums.net (https://www.kubuntuforums.net/forum/currently-supported-releases/kubuntu-23-10-mantic-minotaur/software-support-bg/675887-package-libgl1-mesa-glx-has-no-installation-candidate-can-not-install-this-package), the package isn't in and of itself necessary: install libgl1 and libglx-mesa0 for the same behavior, instead.
+		- ```sudo apt install libgtk-3-dev mesa-utils libgl1 libglx-mesa0 ttf-mscorefonts-installer```
+		- NB: as a last-ditch effort, the links above do also lead to direct downloads for libgl1-mesa-glx.
+3. Install (and run) the uno-check dotnet tool, which performs automated checks to verify the Uno-readiness of your dev environment.
 	- dotnet tool install --global Uno.Check
 	- uno-check
 		- NB: on the first pass (on Linux), the checkup had errors installing 'openjdk' and 'dotnetworkloads-10.0.101'. No manual resolution suggested.
-3. Install the Uno Platform suite of dotnet project templates.
+4. Install the Uno Platform suite of dotnet project templates.
 	- dotnet new install Uno.Templates
-4. Acquaint yourself with project options. There are two technical choices to be made here: 'do we define our markup with XAML or C#?' and 'do we prefer MVM or MVUX as an architectural pattern?'
+5. Acquaint yourself with project options. There are two technical choices to be made here: 'do we define our markup with XAML or C#?' and 'do we prefer MVM or MVUX as an architectural pattern?'
 	- ```dotnet new unoapp -h``` lists all the command-line options (there are quite a few!)
 		- For a complete copy of the help output, see dotnet-new-unoapp.help.txt
 	- for a C#/MVUX project, ```dotnet new unoapp -preset blank -id cmgoodquist.simplecalculator -tfm net10.0 -markup csharp -presentation mvux -platforms desktop -toolkit true -theme material -theme-service -o SimpleCalculator```
@@ -23,6 +28,23 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 		- '-theme-service' when included, allow switching between Light, Dark, and System versions of the theme.
 		- '-o' is the output directory.
 			- NB: if no '-n' (name) is supplied, it defaults to the value for -o.
-5. Optionally, trust .NET dev certificates.
+6. Optionally, trust .NET dev certificates.
 	- ```dotnet dev-certs https --trust```
+7. Optionally, install the Uno.Resizetizer image utility.
+	- ```dotnet package add Uno.Resizetizer --project <path-to-csproj>```
 
+# Working with your project
+1. Disable hot reload. The troubleshooting on this one is, at time of writing, something of a rabbit hole - for now, it's easiest just to continue working without it.
+	- ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
+	- dotnet add package <package-name> --project <path-to-csproj>
+2. Update the cpsroj file with an itemgroup to automatically build image assets. NB: per https://platform.uno/docs/articles/features/working-with-assets.html, you can use a wide variety of image types as 'Content' assets, but only SVG or PNG can be used with the 'resizetizer,' (UnoImage build step) which allows you to scale images at will. Also note that the resizetizer always yields a PNG, regardless of whether the input is SVG or PNG.
+	```
+	<ItemGroup>
+		<UnoImage Include="Assets\Images\*" />
+	</ItemGroup>
+	```
+	- NB: to include only a specific file, just set the Include path to that file.
+	- NB: in Uno, the image source must usually be relative to the app package, e.g. "ms-appx:///Assets/Images/logo.png". Files not relative to the app package may be pointing to an arbitrary path!
+3. Run the project.
+	- ```dotnet run --project <path-to-csproj> --framework <framework>```
+		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination of a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.

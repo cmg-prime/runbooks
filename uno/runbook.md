@@ -36,8 +36,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 
 # Running your project
 1. Disable hot reload. The troubleshooting on this one is, at time of writing, something of a rabbit hole - for now, it's easiest just to continue working without it.
-	- ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
-	- dotnet add package <package-name> --project <path-to-csproj>
+	- In App.xaml.cs: ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
 2. Update the cpsroj file with an itemgroup to automatically build image assets. NB: per https://platform.uno/docs/articles/features/working-with-assets.html, you can use a wide variety of image types as 'Content' assets, but only SVG or PNG can be used with the 'resizetizer,' (UnoImage build step) which allows you to scale images at will. Also note that the resizetizer always yields a PNG, regardless of whether the input is SVG or PNG.
 	```
 	<ItemGroup>

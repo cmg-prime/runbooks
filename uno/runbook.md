@@ -28,6 +28,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 		- '-theme-service' when included, allow switching between Light, Dark, and System versions of the theme.
 		- '-o' is the output directory.
 			- NB: if no '-n' (name) is supplied, it defaults to the value for -o.
+	- NB: Per the docs (https://platform.uno/docs/articles/guides/how-to-add-uno-to-an-existing-solution.html), Uno Platform templates are solution templates - there is no support (as of 6.0) for adding an Uno project to an existing solution. The workaround is manual; see the docs linked above.
 6. Optionally, trust .NET dev certificates.
 	- ```dotnet dev-certs https --trust```
 7. Optionally, install the Uno.Resizetizer image utility.
@@ -49,7 +50,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 	- ```dotnet build --project <path-to-csproj>```
 4. Run the project.
 	- ```dotnet run --project <path-to-csproj> --framework <framework>```
-		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination of a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.
+		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.
 
 # Working with Uno Platform (with MVUX)
 1. Understand the basic architecture. See https://platform.uno/docs/articles/external/uno.extensions/doc/Overview/Reactive/overview.html. Some key MVUX takeaways:

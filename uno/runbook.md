@@ -60,6 +60,10 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 		- NB: inspect generated classes by going to definition (from the context menu or via F12) or using the navigate-to shortcut (CTRL+T). You can find the file manually in Visual Studio (via Dependencies -> Analyzers -> Uno.Extensions.Reactive.Generator -> etc.), but I'm not sure you can do that in VSC.
 2. Understand viewmodel binding. See https://platform.uno/docs/articles/external/uno.extensions/doc/Reference/Markup/Binding101.html. Some key binding takeaways:
 	- Bind a view to a model via the proxy of a generated viewmodel and *within a datacontext*. Although direct reference to a viewmodel object is possible (```viewModel.MyProperty```) it's never useful: the context is stateless, the model's always null. What you want is a binding *expression* - an update instruction - e.g.: ```() => viewModel.MyProperty```.
+	- Your binding expression is intended *only* to establish a databinding - if you try to add a presentation-oriented conversion in the the binding expression, the Uno.UI.DataBinding.BindingPropertyHelper will yield an error. Either add your conversion explicitly, or use the two-parameter binding shorthand.
+		- ```.Text(_ => _.Binding(() => viewModel.IsEnabled).Convert(isEnabled => $"Is enabled? {isEnabled}"))```
+		- ```.Text(() => viewModel.isEnabled, isEnabled => $"Is enabled? {isEnabled}")```
+	- NB: there are main more cool binding features available - binding to sources other than your ViewModel and nested DataContexts, to name two - so see https://platform.uno/docs/articles/external/uno.extensions/doc/Learn/Markup/Binding101.html for more.
 3. Understand layouts. There are a number of options, many situationally critical - e.g. WrapGrid, Canvas, ScrollViewer - but the two I see as the most likely general-use cornerstones are StackPanel (or AutoLayout) and Grid.
 	- StackPanels are what they sound like: configure them with a vertical or horizontal Orientation.
 		- NB: as far as I know, there's no innate property to get the StackPanel flex-like behavior; specify dimensions explicitly.

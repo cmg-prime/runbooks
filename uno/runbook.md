@@ -72,6 +72,11 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 	- StackPanels are what they sound like: configure them with a vertical or horizontal Orientation.
 		- NB: as far as I know, there's no innate property to get the StackPanel flex-like behavior; specify dimensions explicitly.
 	- AutoLayout is the StackPanel's older sibling: same basic idea (arrange children along a single axis), but with greater customizability.
+		- NB: AutoLayout permits both .PrimaryAxisAlignment and .Vertical- or .HorizontalAlignment. There seems to me to be some overlap between .PrimaryAxisAlignment (which aligns relative to the component's .Orientation) and the others - but there are differences! The two examples below, for example, yield different behaviors.
+			- ```.PrimaryAxisAlignment(AutoLayoutAlignment.Center).VerticalAlignment(VerticalAlignment.Stretch).HorizontalAlignment(HorizontalAlignment.Center)```
+				- Vertically aligns its children, centers them on both axes.
+			- ```.Orientation(Orientation.Vertical).VerticalAlignment(VerticalAlignment.Stretch).HorizontalAlignment(HorizontalAlignment.Center)```
+				- Vertically aligns its children, centers them horizontally.
 	- Grids are also what they sound like - with the caveat that many Uno components, Grid included, owe a great deal to UWP/WinUI, and a WinUI Grid is much more powerful than I realized.
 		- ColumnDefinitions and RowDefinitions characterize the shape of the grid. Number of entries in the definition (e.g. "*, *, *" has three entries) declares the number of elements in the axis, and the value of those entries declares their size.
 			- There are three ways to define the size of an axis: with the 'auto' keyword, an integer, or '<integer>?\*' (proportional sizing, a.k.a. star sizing). Plain integers are explicit sizing, 'auto' fits to content, and star sizing calculates after auto elements to get a proportional amount of the remaining width. That proportion is relative to all star sizing declarations: "\*, 2*, 2*" implies "one unit, two units, two units," so that element one would be half the widths of two and three.

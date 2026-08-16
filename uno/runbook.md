@@ -35,8 +35,9 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 	- ```dotnet package add Uno.Resizetizer --project <path-to-csproj>```
 
 # Running your project
-1. Disable hot reload. The troubleshooting on this one is, at time of writing, something of a rabbit hole - for now, it's easiest just to continue working without it.
-	- In App.xaml.cs: ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
+1. Hot reload is only available through an Uno login (although it is available even through the free tier), and there's an edge case where the VSC Uno plugin won't even afford you the ability to *attempt* a login: if you haven't opened VSC at the solution root. That's it. That's the whole issue.
+	- NB: loading a suite of projects from higher in the directory hierarchy will also flatten otherwise visually nested files (e.g. *.csproj > *.user.csproj, appsettings.json > appsettings.development.json). There are some benefits to opening a single solution per VSC instance!
+	- Regardless, to disable hot reload as desired: ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
 2. Update the cpsroj file with an itemgroup to automatically build image assets. NB: per https://platform.uno/docs/articles/features/working-with-assets.html, you can use a wide variety of image types as 'Content' assets, but only SVG or PNG can be used with the 'resizetizer,' (UnoImage build step) which allows you to scale images at will. Also note that the resizetizer always yields a PNG, regardless of whether the input is SVG or PNG.
 	```
 	<ItemGroup>

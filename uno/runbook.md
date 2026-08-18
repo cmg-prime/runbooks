@@ -55,6 +55,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 		- NB: in Uno, the image source must usually be relative to the app package, e.g. "ms-appx:///Assets/Images/logo.png". Files not relative to the app package may be pointing to an arbitrary path!
 3. Build the project (with ```dotnet build --project <path-to-csproj>```).
 	- NB: there's a *very important caveat* regarding dependencies: if you don't explicitly specify a --project when you install a nuget package, it's installed to the 'head' in which you're working (the csproj file in your directory). If you're working at the solution root, it's still added to your central Directory.Packages.props file, but it's not added to any head at all! If it's not also in the pertinent .csproj file, you simply won't have access to that package in that project.
+	- NB: with Central Package Management enabled (that's what the Directory.Packages.props file implies), PackageReferences in your .csproj files must never include a version. (This would yield an error.)
 4. Run the project (with ```dotnet run --project <path-to-csproj> --framework <framework>```).
 		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.
 

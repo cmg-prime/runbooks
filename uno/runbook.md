@@ -32,6 +32,10 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 		- '-o' is the output directory.
 			- NB: if no '-n' (name) is supplied, it defaults to the value for -o.
 	- NB: Per the docs (https://platform.uno/docs/articles/guides/how-to-add-uno-to-an-existing-solution.html), Uno Platform templates are solution templates - there is no support (as of 6.0) for adding an Uno project to an existing solution. The workaround is manual; see the docs linked above.
+6. Several of these flags represent Uno features. When you create a project, you configure it with a number of "features" (e.g. 'Navigation,' 'SkiaRenderer,' 'MVUX', 'Configuration') related to bespoke capabilities of the framework.
+	- NB: One of these features is 'Serialization' - it is *not necessary* for straightforward use cases. Per the docs (https://platform.uno/docs/articles/external/uno.extensions/doc/Learn/Serialization/HowTo-Serialization.html), the targeted use case is source generation (as opposed to serialization by reflection) to improve performance in high-volume scenarios.
+		- Injecting ISerializer (and calling services.ConfigureJsonSerializationOptions as needed) works as usual either way.
+	- NB: features can be added later, by directly inserting them into your csproj file, although this won't automagically scaffold the same code including them in the 'dotnet new' command would have.
 6. Optionally, trust .NET dev certificates.
 	- ```dotnet dev-certs https --trust```
 7. Optionally, install the Uno.Resizetizer image utility.
@@ -49,8 +53,8 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 	```
 	- NB: to include only a specific file, just set the Include path to that file.
 	- NB: in Uno, the image source must usually be relative to the app package, e.g. "ms-appx:///Assets/Images/logo.png". Files not relative to the app package may be pointing to an arbitrary path!
-3. Build the project.
-	- ```dotnet build --project <path-to-csproj>```
+3. Build the project (with ```dotnet build --project <path-to-csproj>```).
+	- NB: there's a *very important caveat* regarding dependencies: if you don't explicitly specify a --project when you install a nuget package, it's installed to the 'head' in which you're working (the csproj file in your directory). If you're working at the solution root, it's still added to your central Directory.Packages.props file, but it's not added to any head at all! If it's not also in the pertinent .csproj file, you simply won't have access to that package in that project.
 4. Run the project.
 	- ```dotnet run --project <path-to-csproj> --framework <framework>```
 		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.

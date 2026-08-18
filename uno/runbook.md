@@ -36,27 +36,26 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 	- NB: One of these features is 'Serialization' - it is *not necessary* for straightforward use cases. Per the docs (https://platform.uno/docs/articles/external/uno.extensions/doc/Learn/Serialization/HowTo-Serialization.html), the targeted use case is source generation (as opposed to serialization by reflection) to improve performance in high-volume scenarios.
 		- Injecting ISerializer (and calling services.ConfigureJsonSerializationOptions as needed) works as usual either way.
 	- NB: features can be added later, by directly inserting them into your csproj file, although this won't automagically scaffold the same code including them in the 'dotnet new' command would have.
-6. Optionally, trust .NET dev certificates.
+7. Optionally, trust .NET dev certificates.
 	- ```dotnet dev-certs https --trust```
-7. Optionally, install the Uno.Resizetizer image utility.
-	- ```dotnet package add Uno.Resizetizer --project <path-to-csproj>```
 
 # Running your project
 1. Hot reload is only available through an Uno login (although it is available even through the free tier), and there's an edge case where the VSC Uno plugin won't even afford you the ability to *attempt* a login: if you haven't opened VSC at the solution root. That's it. That's the whole issue.
 	- NB: loading a suite of projects from higher in the directory hierarchy will also flatten otherwise visually nested files (e.g. *.csproj > *.user.csproj, appsettings.json > appsettings.development.json). There are some benefits to opening a single solution per VSC instance!
 	- Regardless, to disable hot reload as desired: ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
-2. Update the cpsroj file with an itemgroup to automatically build image assets. NB: per https://platform.uno/docs/articles/features/working-with-assets.html, you can use a wide variety of image types as 'Content' assets, but only SVG or PNG can be used with the 'resizetizer,' (UnoImage build step) which allows you to scale images at will. Also note that the resizetizer always yields a PNG, regardless of whether the input is SVG or PNG.
+2. Optionally, configure the Uno.Resizetizer image utility.
+	- ```dotnet package add Uno.Resizetizer --project <path-to-csproj>```
+	- Update the cpsroj file with an itemgroup to automatically build image assets. NB: per https://platform.uno/docs/articles/features/working-with-assets.html, you can use a wide variety of image types as 'Content' assets, but only SVG or PNG can be used with the 'resizetizer,' (UnoImage build step) which allows you to scale images at will. Also note that the resizetizer always yields a PNG, regardless of whether the input is SVG or PNG.
 	```
 	<ItemGroup>
 		<UnoImage Include="Assets\Images\*" />
 	</ItemGroup>
 	```
-	- NB: to include only a specific file, just set the Include path to that file.
-	- NB: in Uno, the image source must usually be relative to the app package, e.g. "ms-appx:///Assets/Images/logo.png". Files not relative to the app package may be pointing to an arbitrary path!
+		- NB: to include only a specific file, just set the Include path to that file.
+		- NB: in Uno, the image source must usually be relative to the app package, e.g. "ms-appx:///Assets/Images/logo.png". Files not relative to the app package may be pointing to an arbitrary path!
 3. Build the project (with ```dotnet build --project <path-to-csproj>```).
 	- NB: there's a *very important caveat* regarding dependencies: if you don't explicitly specify a --project when you install a nuget package, it's installed to the 'head' in which you're working (the csproj file in your directory). If you're working at the solution root, it's still added to your central Directory.Packages.props file, but it's not added to any head at all! If it's not also in the pertinent .csproj file, you simply won't have access to that package in that project.
-4. Run the project.
-	- ```dotnet run --project <path-to-csproj> --framework <framework>```
+4. Run the project (with ```dotnet run --project <path-to-csproj> --framework <framework>```).
 		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.
 
 # Working with Uno Platform (with MVUX)

@@ -39,7 +39,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 7. Optionally, trust .NET dev certificates.
 	- ```dotnet dev-certs https --trust```
 
-# Running your project
+# Run your project
 1. Hot reload is only available through an Uno login (although it is available even through the free tier), and there's an edge case where the VSC Uno plugin won't even afford you the ability to *attempt* a login: if you haven't opened VSC at the solution root. That's it. That's the whole issue.
 	- NB: loading a suite of projects from higher in the directory hierarchy will also flatten otherwise visually nested files (e.g. *.csproj > *.user.csproj, appsettings.json > appsettings.development.json). There are some benefits to opening a single solution per VSC instance!
 	- Regardless, to disable hot reload as desired: ```MainWindow.UseStudio(showHotRealoadIndicator: false);```
@@ -59,7 +59,7 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 4. Run the project (with ```dotnet run --project <path-to-csproj> --framework <framework>```).
 		- NB: <framework> is not the TFM, it is one of the designated frameworks in the <TargetFramework> element [of an SDK-style csproj file]. E.g. 'net10.0-desktop', the combination a .NET 10 project targeting the 'desktop' platform (see ```dotnet new unoapp``` explanation above) yields.
 
-# Working with Uno Platform (with MVUX)
+# Dive into Uno concepts (including MVUX architecture specifically)
 1. Be aware that, as noted elsewhere, many Uno components are reimplementations of UWP/WinUI components - Microsoft documentation in these cases is very much your friend! Uno's documented in breadth, but not so much in depth; their component docs will frequently redirect to the MS version, which can be treated as canonical.
 2. Understand the basic architecture. See https://platform.uno/docs/articles/external/uno.extensions/doc/Overview/Reactive/overview.html. Some key MVUX takeaways:
 	- A 'model' represents application state. Application state is not edited: it is immutable, re-instantiated every time with new properties whenever the user submits a change. For this reason, Uno leans on ```record``` types, and in particular, records using the '```with``` expression. (See https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/with-expression).
@@ -90,4 +90,6 @@ From: https://platform.uno/docs/articles/external/workshops/simple-calc/modules/
 			- There are three ways to define the size of an axis: with the 'auto' keyword, an integer, or '<integer>?\*' (proportional sizing, a.k.a. star sizing). Plain integers are explicit sizing, 'auto' fits to content, and star sizing calculates after auto elements to get a proportional amount of the remaining width. That proportion is relative to all star sizing declarations: "\*, 2*, 2*" implies "one unit, two units, two units," so that element one would be half the widths of two and three.
 		- Child elements can specify their column and row - and their column- or rowSpan (their size in columns or rows).
 	- NB: a Grid's alignment controls how an element uses the size of its layout slot. There are the usual suspects - Center, Left, etc. - but, for this reason, there's also the Stretch option. ```HorizontalAlignment(HorizontalAlignment.Stretch)``` means that this element will use the full width of the layout slot; a traditional alignment would mean the element eats only as much space as its content requires.
-5. SafeArea. From the docs (https://platform.uno/docs/articles/external/uno.toolkit.ui/doc/controls/SafeArea.html): "... overrides Padding or Margin properties of its child to ensure that it's always within the ApplicationView.VisibleBounds rectangle." The point is to ensure that visibility-sensitive content (readable text or interactive controls) won't be undermined by status bars, rounded corners, screen notches, etc.
+	
+# Bear in mind special presentation elements
+1. SafeArea. From the docs (https://platform.uno/docs/articles/external/uno.toolkit.ui/doc/controls/SafeArea.html): "... overrides Padding or Margin properties of its child to ensure that it's always within the ApplicationView.VisibleBounds rectangle." The point is to ensure that visibility-sensitive content (readable text or interactive controls) won't be undermined by status bars, rounded corners, screen notches, etc.

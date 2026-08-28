@@ -31,13 +31,12 @@ Following the guide at: https://learn.microsoft.com/en-us/aspnet/core/host-and-d
 2. Edit the http block inside /etc/nginx/nginx.conf, adding the line:
     - include /etc/nginx/sites-enabled/*;
     - NB: all the files will actually be in /sites-available. The idea is that you create a symlink (a special type of file comparable to a Windows shortcut) in order to enable or disable a given virtual host easily without actually destroying config files. It's not the only way to manage site configuration - see the SO link above - but it's not yet clear to me why I'd choose an alternative.
-3. Populate your app's config file. From within this directory:
-    - sudo cp api-name.conf /etc/nginx/sites-available/<app-name>.conf
-    - NB: 'cp' signifies 'copy'.
-3. Add a symlink for your app.
+3. Populate your app's config file.
+4. Add a symlink for your app.
     - sudo ln -s /etc/nginx/sites-available/<app-name>.conf /etc/nginx/sites-enabled/<app-name>.conf
     - NB: 'ln' signifies 'link-name', '-s' is the 'symbolic' flag. The first argument is the file, the second is the link.
     - NB: fun fact, the link appears as a file with an icon next to it: a white arrow on a purple circle (on Ubuntu 24.04).
+And then: https://learn.microsoft.com/en-us/aspnet/core/signalr/scale?view=aspnetcore-10.0#linux-with-nginx
 
 # Deploy the .NET API (deploy-api.sh)
 1. Publish as a framework-dependent app (meaning you get a smaller, cross-platform executable - but it relies on dotnet runtime the host system has installed).
@@ -91,5 +90,7 @@ Following the guide at: https://learn.microsoft.com/en-us/aspnet/core/host-and-d
     - See https://ubuntu.com/server/docs/how-to/security/firewalls/
 4. Send a request from the client to the host (e.g. http://<host-ipv4>/swagger/index.html).
 
-
-And then: https://learn.microsoft.com/en-us/aspnet/core/signalr/scale?view=aspnetcore-10.0#linux-with-nginx
+# Clean up the deployment as needed (tear-down.sh)
+1. To remove the deployed API:
+	- Remove app-specific <app-name>.conf file and its symlink (/etc/nginx/sites-available/<app-name>.conf and /etc/nginx/sites-enabled/<app-name>.conf, respectively).
+	- Remove the deployed service files (/srv/www/<app-name> directory).
